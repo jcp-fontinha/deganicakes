@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Degani Cakes - bolos, doces finos e sobremesas artesanais sob encomenda para casamentos, aniversarios e celebracoes especiais." />
+  <title>Degani Cakes | Confeitaria Artesanal Premium</title>
+  <style>
+    :root {
+      --rose: #f6c9d7;
+      --rose-deep: #c76782;
+      --plum: #6d3d68;
+      --cream: #fff8ee;
+      --ivory: #fffdf8;
+      --gold: #c9a35a;
+      --cocoa: #433036;
+      --muted: #7e6970;
+      --line: rgba(109, 61, 104, 0.15);
+      --shadow: 0 18px 44px rgba(89, 54, 74, 0.11);
+      --soft-shadow: 0 10px 26px rgba(89, 54, 74, 0.08);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%,
+      100% {
+        box-shadow: 0 12px 26px rgba(109, 61, 104, 0.20);
+      }
+      50% {
+        box-shadow: 0 18px 38px rgba(199, 103, 130, 0.30);
+      }
+    }
+
+    @keyframes whatsappPulse {
+      0%,
+      100% {
+        box-shadow: 0 14px 28px rgba(37, 211, 102, 0.28), 0 0 0 0 rgba(37, 211, 102, 0.22);
+      }
+      50% {
+        box-shadow: 0 18px 34px rgba(37, 211, 102, 0.34), 0 0 0 10px rgba(37, 211, 102, 0);
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      color: var(--cocoa);
+      background: var(--ivory);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(255, 253, 248, 0.84);
+      border-bottom: 1px solid rgba(201, 163, 90, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 36px));
+      min-height: 74px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--plum);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--plum);
+      background: radial-gradient(circle at 35% 25%, #fff 0 22%, var(--rose) 23% 58%, #ead7ff 100%);
+      border: 1px solid rgba(201, 163, 90, 0.45);
+      box-shadow: 0 10px 24px rgba(199, 103, 130, 0.18);
+      animation: softFloat 5.8s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--plum);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #7a4b74, #c56f8a);
+      box-shadow: 0 12px 26px rgba(109, 61, 104, 0.20);
+      animation: gentlePulse 4.8s ease-in-out infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(109, 61, 104, 0.25);
+    }
+
+    .btn-secondary {
+      color: var(--plum);
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(201, 163, 90, 0.42);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 112px 0 42px;
+      background:
+        linear-gradient(90deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 248, 238, 0.92) 42%, rgba(255, 248, 238, 0.26) 72%),
+        url("https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1800&q=85") center right / cover;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-inner {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.6fr);
+      gap: 42px;
+      align-items: end;
+    }
+
+    .hero .eyebrow,
+    .hero h1,
+    .hero p,
+    .hero-actions,
+    .hero-note,
+    .availability {
+      opacity: 0;
+      animation: fadeUp 800ms ease forwards;
+    }
+
+    .hero h1 {
+      animation-delay: 120ms;
+    }
+
+    .hero p {
+      animation-delay: 220ms;
+    }
+
+    .hero-actions {
+      animation-delay: 320ms;
+    }
+
+    .hero-note {
+      animation-delay: 430ms;
+    }
+
+    .availability {
+      animation-delay: 520ms;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--rose-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--plum);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.75rem, 7vw, 6.45rem);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 24px 0 0;
+      font-size: clamp(1.02rem, 2vw, 1.22rem);
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .section-cta {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      border: 1px solid rgba(201, 163, 90, 0.20);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: 0 8px 20px rgba(89, 54, 74, 0.055);
+    }
+
+    .section-cta p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-note {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--cocoa);
+      font-size: 0.93rem;
+    }
+
+    .hero-note span {
+      padding: 9px 14px;
+      border: 1px solid rgba(201, 163, 90, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .availability {
+      justify-self: end;
+      width: min(100%, 360px);
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .availability strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--plum);
+      font-size: 1.4rem;
+      line-height: 1.15;
+    }
+
+    .availability p {
+      margin: 12px 0 0;
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .section-inner {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 38px;
+    }
+
+    .section-head h2 {
+      max-width: 660px;
+      font-size: clamp(2rem, 4vw, 3.7rem);
+    }
+
+    .section-head p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .gallery {
+      background: linear-gradient(180deg, var(--ivory), var(--cream));
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #ddd;
+      box-shadow: var(--soft-shadow);
+      animation: fadeUp 700ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .product-card:nth-child(1),
+    .product-card:nth-child(4) {
+      transform: translateY(32px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.07) rotate(0.4deg);
+    }
+
+    .product-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 24px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(57, 35, 48, 0.78));
+    }
+
+    .product-overlay h3 {
+      color: #fff;
+      font-size: 1.45rem;
+    }
+
+    .product-overlay p {
+      margin: 8px 0 0;
+      font-size: 0.93rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .feature {
+      background: #fff;
+    }
+
+    .feature-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 0.82fr 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .photo-pair img {
+      width: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 760ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+
+    .photo-pair img:first-child {
+      height: 360px;
+    }
+
+    .photo-pair img:last-child {
+      height: 520px;
+    }
+
+    .feature-copy h2 {
+      font-size: clamp(2.1rem, 4vw, 4rem);
+    }
+
+    .feature-copy p {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .signature-list {
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .signature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--cocoa);
+    }
+
+    .signature-list li::before {
+      content: "";
+      flex: 0 0 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(201, 163, 90, 0.12);
+    }
+
+    .collections {
+      background: var(--cream);
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .collection-card {
+      padding: 18px;
+      border: 1px solid rgba(201, 163, 90, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 26px rgba(89, 54, 74, 0.08);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      animation: fadeUp 720ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .collection-card img {
+      width: 100%;
+      aspect-ratio: 1 / 0.78;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .collection-card h3 {
+      margin-top: 20px;
+      font-size: 1.5rem;
+    }
+
+    .collection-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .process {
+      background:
+        linear-gradient(rgba(109, 61, 104, 0.90), rgba(109, 61, 104, 0.90)),
+        url("https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1600&q=85") center / cover;
+      color: #fff;
+    }
+
+    .process h2,
+    .process h3 {
+      color: #fff;
+    }
+
+    .process .section-head p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      padding: 30px;
+      min-height: 250px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      animation: fadeUp 720ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 26px;
+      border-radius: 50%;
+      color: var(--plum);
+      background: var(--cream);
+      font-weight: 800;
+    }
+
+    .step p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .testimonials {
+      background: #fff;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .quote {
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, #fff9f3);
+      box-shadow: 0 12px 28px rgba(89, 54, 74, 0.07);
+      animation: fadeUp 720ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .quote p {
+      margin: 0;
+      color: var(--cocoa);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      line-height: 1.45;
+    }
+
+    .quote strong {
+      display: block;
+      margin-top: 22px;
+      color: var(--plum);
+    }
+
+    .quote span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .socials {
+      background: linear-gradient(180deg, var(--cream), #fff);
+    }
+
+    .social-layout {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .social-copy h2 {
+      font-size: clamp(2rem, 4vw, 3.65rem);
+    }
+
+    .social-copy p {
+      margin: 18px 0 0;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 163, 90, 0.32);
+      background: rgba(255, 255, 255, 0.64);
+      color: var(--plum);
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .social-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .social-tile {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      border-radius: 8px;
+      box-shadow: var(--soft-shadow);
+      background: var(--rose);
+      animation: fadeUp 720ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+
+    .social-tile:nth-child(2) {
+      transform: translateY(24px);
+    }
+
+    .social-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms ease;
+    }
+
+    .social-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .social-tag {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(67, 48, 54, 0.70);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .cta {
+      padding: 96px 0;
+      background:
+        linear-gradient(90deg, rgba(255, 248, 238, 0.97), rgba(255, 248, 238, 0.74), rgba(255, 248, 238, 0.18)),
+        url("https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1800&q=85") center right / cover;
+    }
+
+    .cta-box {
+      max-width: 670px;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.3rem, 5vw, 4.75rem);
+    }
+
+    .cta p {
+      max-width: 540px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .footer {
+      padding: 34px 0;
+      background: var(--plum);
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .footer-inner {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .footer strong {
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #25d366;
+      box-shadow: 0 14px 28px rgba(37, 211, 102, 0.28);
+      font-weight: 900;
+      font-size: 1.4rem;
+      transition: transform 180ms ease;
+      animation: whatsappPulse 2.8s ease-in-out infinite;
+    }
+
+    .whatsapp-float svg {
+      width: 31px;
+      height: 31px;
+      fill: currentColor;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 118px;
+        background:
+          linear-gradient(180deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 248, 238, 0.88) 58%, rgba(255, 248, 238, 0.36) 100%),
+          url("https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1400&q=85") center / cover;
+      }
+
+      .hero-inner,
+      .feature-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .availability {
+        justify-self: start;
+      }
+
+      .product-grid,
+      .collection-grid,
+      .steps,
+      .testimonial-grid,
+      .social-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .product-card:nth-child(1),
+      .product-card:nth-child(4) {
+        transform: none;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 16px;
+      }
+
+      .social-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner,
+      .section-inner,
+      .footer-inner {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav .btn {
+        display: none;
+      }
+
+      .brand {
+        font-size: 1.17rem;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero {
+        padding-top: 96px;
+        padding-bottom: 42px;
+        align-items: start;
+      }
+
+      .hero-inner {
+        width: min(100% - 28px, var(--max));
+        gap: 22px;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 11vw, 3.35rem);
+      }
+
+      .hero p,
+      .feature-copy p,
+      .cta p {
+        font-size: 1rem;
+      }
+
+      .eyebrow {
+        align-items: flex-start;
+        max-width: 100%;
+        font-size: 0.74rem;
+        line-height: 1.35;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        margin-top: 9px;
+      }
+
+      .hero-actions .btn {
+        max-width: 100%;
+        width: 100%;
+        min-height: 50px;
+        padding: 0 16px;
+        text-align: center;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .section-head {
+        margin-bottom: 24px;
+      }
+
+      .section-head h2,
+      .feature-copy h2,
+      .social-copy h2,
+      .cta h2 {
+        font-size: clamp(1.9rem, 9vw, 2.7rem);
+      }
+
+      .product-grid,
+      .collection-grid,
+      .steps,
+      .testimonial-grid,
+      .photo-pair,
+      .social-board {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card {
+        min-height: auto;
+        aspect-ratio: 1 / 1.08;
+      }
+
+      .product-overlay {
+        padding: 20px;
+      }
+
+      .photo-pair img:first-child,
+      .photo-pair img:last-child {
+        height: auto;
+        aspect-ratio: 1 / 1.05;
+      }
+
+      .availability,
+      .step,
+      .quote {
+        padding: 22px;
+      }
+
+      .hero-note {
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .hero-note span {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      .section-cta {
+        display: grid;
+        padding: 20px;
+      }
+
+      .section-cta .btn {
+        width: 100%;
+      }
+
+      .social-tile {
+        min-height: auto;
+        aspect-ratio: 1 / 0.92;
+      }
+
+      .social-tile:nth-child(2) {
+        transform: none;
+      }
+
+      .social-links {
+        display: grid;
+      }
+
+      .social-link {
+        width: 100%;
+      }
+
+      .cta {
+        background:
+          linear-gradient(180deg, rgba(255, 248, 238, 0.98), rgba(255, 248, 238, 0.88)),
+          url("https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=85") center / cover;
+      }
+
+      .footer-inner {
+        display: grid;
+      }
+
+      .whatsapp-float {
+        right: 14px;
+        bottom: 14px;
+        width: 54px;
+        height: 54px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-inner,
+      .section-inner,
+      .hero-inner,
+      .footer-inner {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .nav-inner {
+        min-height: 66px;
+      }
+
+      .brand {
+        gap: 9px;
+        font-size: 1.04rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 10.5vw, 2.85rem);
+      }
+
+      .availability strong {
+        font-size: 1.22rem;
+      }
+
+      .collection-card,
+      .step,
+      .quote {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav" aria-label="Navegacao principal">
+      <div class="nav-inner">
+        <a class="brand" href="#inicio" aria-label="Degani Cakes">
+          <span class="brand-mark">D</span>
+          Degani Cakes
+        </a>
+        <nav class="nav-links" aria-label="Secoes">
+          <a href="#galeria">Produtos</a>
+          <a href="#casamentos">Casamentos</a>
+          <a href="#encomenda">Encomenda</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#redes">Redes sociais</a>
+        </nav>
+        <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20quero%20fazer%20uma%20encomenda%20com%20a%20Degani%20Cakes." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-inner">
+          <div>
+            <span class="eyebrow">Confeitaria artesanal sob encomenda</span>
+            <h1>Transformamos momentos especiais em lembranças inesquecíveis.</h1>
+            <p>Bolos, doces finos e sobremesas produzidos artesanalmente para tornar cada celebração ainda mais especial.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20quero%20fazer%20uma%20encomenda%20especial%20com%20a%20Degani%20Cakes." target="_blank" rel="noopener">Solicitar orçamento</a>
+              <a class="btn btn-secondary" href="#galeria">Ver criações</a>
+            </div>
+            <div class="hero-note" aria-label="Diferenciais">
+              <span>Produção limitada por data</span>
+              <span>Receitas artesanais</span>
+              <span>Acabamento premium</span>
+            </div>
+          </div>
+          <aside class="availability">
+            <strong>Datas especiais merecem uma criação só sua.</strong>
+            <p>Cada encomenda é planejada com atenção aos sabores, à estética da festa e à emoção que você quer guardar.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="gallery" id="galeria">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2>Uma vitrine delicada para celebrar com sabor e presença.</h2>
+            <p>Fatias generosas, bolos decorados e sobremesas feitas em pequenos lotes, com textura, frescor e acabamento de confeitaria premium.</p>
+          </div>
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Bolo artesanal com cobertura cremosa e frutas" />
+              <div class="product-overlay">
+                <h3>Bolos autorais</h3>
+                <p>Massas macias, recheios cremosos e decoracao sob medida.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Sobremesa artesanal elegante com frutas vermelhas" />
+              <div class="product-overlay">
+                <h3>Sobremesas</h3>
+                <p>Opcoes delicadas para mesas afetivas e encontros especiais.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=85" alt="Doces finos em bandeja para eventos" />
+              <div class="product-overlay">
+                <h3>Doces finos</h3>
+                <p>Pequenos detalhes que deixam a festa mais memoravel.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=85" alt="Cupcakes e doces presenteaveis em tons suaves" />
+              <div class="product-overlay">
+                <h3>Kits presenteáveis</h3>
+                <p>Caixas charmosas para surpreender com afeto.</p>
+              </div>
+            </article>
+          </div>
+          <div class="section-cta">
+            <p>Gostou de alguma criação? Envie uma referência pelo WhatsApp e receba uma sugestão personalizada para a sua data.</p>
+            <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20vi%20a%20galeria%20da%20Degani%20Cakes%20e%20quero%20uma%20sugestao%20para%20minha%20celebracao." target="_blank" rel="noopener">Pedir sugestão</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature" id="casamentos">
+        <div class="section-inner feature-layout">
+          <div class="photo-pair">
+            <img src="https://images.unsplash.com/photo-1604702433171-33756f3f3825?auto=format&fit=crop&w=800&q=85" alt="Bolo de casamento branco com flores delicadas" />
+            <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=85" alt="Bolo elegante de camadas para casamento" />
+          </div>
+          <div class="feature-copy">
+            <span class="eyebrow">Bolos de casamento</span>
+            <h2>Elegância para o primeiro brinde de uma nova história.</h2>
+            <p>Da degustação à entrega, criamos bolos de casamento com presença, equilibrio de sabores e acabamento refinado para fotos, mesa e memória.</p>
+            <ul class="signature-list">
+              <li>Projetos personalizados para mini weddings, festas intimistas e grandes recepcoes.</li>
+              <li>Composição de sabores pensada para agradar noivos, família e convidados.</li>
+              <li>Agenda sob encomenda para preservar frescor, exclusividade e cuidado.</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20gostaria%20de%20orcamento%20para%20bolo%20de%20casamento." target="_blank" rel="noopener">Falar sobre meu casamento</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="collections">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2>Criações para cada tipo de celebração.</h2>
+            <p>Da surpresa pequena à mesa completa, tudo é feito para transmitir cuidado antes mesmo da primeira mordida.</p>
+          </div>
+          <div class="collection-grid">
+            <article class="collection-card">
+              <img src="https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=900&q=85" alt="Fatias de bolo artesanal" />
+              <h3>Fatias especiais</h3>
+              <p>Perfeitas para cafés, encontros, lembranças e escolhas de última hora com cara de presente.</p>
+            </article>
+            <article class="collection-card">
+              <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=900&q=85" alt="Doces finos decorados" />
+              <h3>Doces finos</h3>
+              <p>Brigadeiros gourmet, trufas e delicadezas com acabamento limpo para festas e eventos.</p>
+            </article>
+            <article class="collection-card">
+              <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Caixa de doces presenteaveis" />
+              <h3>Kits presenteáveis</h3>
+              <p>Caixas afetivas para aniversários, agradecimentos, datas românticas e gestos inesperados.</p>
+            </article>
+          </div>
+          <div class="section-cta">
+            <p>Não precisa escolher tudo agora. Conte a ocasião e a Degani Cakes ajuda a combinar bolo, doces e lembranças.</p>
+            <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20quero%20ajuda%20para%20montar%20uma%20encomenda%20da%20Degani%20Cakes." target="_blank" rel="noopener">Montar encomenda</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="process" id="encomenda">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2>Como sua encomenda ganha forma.</h2>
+            <p>Um processo simples, cuidadoso e pensado para deixar a experiência tão gostosa quanto o resultado final.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step-number">1</div>
+              <h3>Conte sua ideia</h3>
+              <p>Você chama no WhatsApp e envia data, quantidade, ocasião, sabores desejados e referências de estilo.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <h3>Receba a proposta</h3>
+              <p>Montamos uma sugestão personalizada com formato, acabamento, prazo e valor para aprovação.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <h3>Celebre sem pressa</h3>
+              <p>Sua encomenda é produzida artesanalmente, embalada com cuidado e combinada para retirada ou entrega.</p>
+            </article>
+          </div>
+          <div class="section-cta">
+            <p>Quanto antes você chama, melhor conseguimos reservar a data e cuidar dos detalhes da sua encomenda.</p>
+            <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20quero%20reservar%20uma%20data%20para%20encomenda%20na%20Degani%20Cakes." target="_blank" rel="noopener">Reservar minha data</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials" id="depoimentos">
+        <div class="section-inner">
+          <div class="section-head">
+            <h2>Histórias doces de quem celebrou com a Degani Cakes.</h2>
+            <p>Depoimentos de clientes que queriam mais do que um bolo bonito: queriam uma lembrança com afeto.</p>
+          </div>
+          <div class="testimonial-grid">
+            <article class="quote">
+              <p>"O bolo da minha filha virou assunto da festa. Era lindo, delicado e tinha aquele sabor de feito em casa, só que com acabamento impecável."</p>
+              <strong>Marina A.</strong>
+              <span>Aniversário infantil</span>
+            </article>
+            <article class="quote">
+              <p>"Encomendamos os doces do nosso noivado e recebemos tudo perfeito. Dava para sentir o cuidado em cada detalhe da caixa."</p>
+              <strong>Camila R.</strong>
+              <span>Noivado intimista</span>
+            </article>
+            <article class="quote">
+              <p>"Eu queria presentear minha mãe com algo especial. O kit chegou delicado, cheiroso e emocionante. Ela guardou até o laço."</p>
+              <strong>Fernanda L.</strong>
+              <span>Kit presenteável</span>
+            </article>
+          </div>
+          <div class="section-cta">
+            <p>Quer que sua celebração também tenha esse cuidado? Chame no WhatsApp e envie a data do evento.</p>
+            <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20quero%20fazer%20uma%20encomenda%20especial%20com%20a%20Degani%20Cakes.%20Minha%20data%20e%3A" target="_blank" rel="noopener">Enviar minha data</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="socials" id="redes">
+        <div class="section-inner social-layout">
+          <div class="social-copy">
+            <span class="eyebrow">Acompanhe as novidades</span>
+            <h2>Veja sabores, bastidores e inspirações nas redes sociais.</h2>
+            <p>As redes da Degani Cakes são uma vitrine viva para conhecer lançamentos, encomendas reais, kits sazonais e ideias para sua próxima celebração.</p>
+            <div class="social-links">
+              <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+              <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+              <a class="social-link" href="https://wa.me/5500000000000?text=Ola%2C%20vim%20pelas%20redes%20sociais%20e%20quero%20conhecer%20os%20servicos%20da%20Degani%20Cakes." target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+          <div class="social-board" aria-label="Previa de conteudos para redes sociais">
+            <article class="social-tile">
+              <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=700&q=85" alt="Mesa com doces artesanais para divulgar no Instagram" />
+              <span class="social-tag">Bastidores</span>
+            </article>
+            <article class="social-tile">
+              <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=85" alt="Bolo artesanal decorado para redes sociais" />
+              <span class="social-tag">Encomendas reais</span>
+            </article>
+            <article class="social-tile">
+              <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=700&q=85" alt="Sobremesa elegante para publicacao de confeitaria" />
+              <span class="social-tag">Novos sabores</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="section-inner">
+          <div class="cta-box">
+            <span class="eyebrow">Agenda limitada</span>
+            <h2>Vamos criar o doce principal da sua próxima lembrança?</h2>
+            <p>Chame a Degani Cakes no WhatsApp e conte a data da sua celebração. Produzimos sob encomenda para preservar exclusividade, frescor e carinho em cada detalhe.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/5500000000000?text=Ola%2C%20quero%20fazer%20uma%20encomenda%20com%20a%20Degani%20Cakes.%20Minha%20data%20e%3A" target="_blank" rel="noopener">Começar minha encomenda</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <strong>Degani Cakes</strong>
+        <span>Confeitaria artesanal para celebrações, presentes e memórias doces.</span>
+      </div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/5500000000000?text=Ola%2C%20vim%20pela%20landing%20page%20da%20Degani%20Cakes." target="_blank" rel="noopener" aria-label="Fale com a Degani Cakes pelo WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.5 28.8l6.58-1.54A12.7 12.7 0 1 0 16.02 3.2Zm0 23.08c-1.92 0-3.8-.53-5.43-1.53l-.39-.23-3.9.91.93-3.8-.25-.4a10.34 10.34 0 1 1 9.04 5.05Zm5.92-7.72c-.32-.16-1.92-.94-2.22-1.05-.3-.11-.52-.16-.74.16-.22.32-.85 1.05-1.04 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.91-1.8-2.24-.18-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.72 0 1.6 1.17 3.15 1.33 3.37.16.21 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z" />
+      </svg>
+    </a>
+  </div>
+</body>
+</html>
